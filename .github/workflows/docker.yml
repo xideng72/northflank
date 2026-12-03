@@ -129,9 +129,9 @@ jobs:
           set -e
           code_root=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/)
           code_bad=$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:3000/sub/does-not-exist')
-          code_sub=$(curl -s -o /tmp/sub.b64 -w '%{http_code}' 'http://127.0.0.1:3000/sub')
+          code_sub=$(curl -s -o /tmp/sub.b64 -w '%{http_code}' 'http://127.0.0.1:3000/sub/USCentralCk1202D')
           code_clash=$(curl -s -o /tmp/sub.yaml -w '%{http_code}' \
-            -A 'clash-verge/v2.0.0' 'http://127.0.0.1:3000/sub')
+            -A 'clash-verge/v2.0.0' 'http://127.0.0.1:3000/sub/USCentralCk1202D')
           echo "GET / => $code_root"
           echo "GET /sub/<invalid> => $code_bad"
           echo "GET /sub => $code_sub"

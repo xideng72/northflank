@@ -156,7 +156,7 @@ jobs:
           test "$health" = '{"status":"ok"}'
 
           # sing-box 输出：节点数正确且 tag 不重复（重复 tag 会让客户端拒绝启动）
-          curl -s -A 'sing-box 1.12' 'http://127.0.0.1:3000/sub' -o /tmp/sub.json
+          curl -s -A 'sing-box 1.12' 'http://127.0.0.1:3000/sub/USCentralCk1202D' -o /tmp/sub.json
           node -e '
             const j = require("/tmp/sub.json");
             const outs = j.outbounds.filter((o) => !["selector","urltest","direct"].includes(o.type));
